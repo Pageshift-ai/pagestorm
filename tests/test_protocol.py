@@ -15,6 +15,7 @@ from pagestorm.protocol import (
     build_chapter_text_completion_prefix,
     build_full_book_chapter_plan_completion_prefix,
     build_stage_completion_prefix,
+    build_story_stage_protocol,
     chapter_text_prefill,
 )
 
@@ -137,6 +138,56 @@ def test_validates_structured_stage_text_with_python_regex() -> None:
 
     assert protocol.stage_text_matches("stage", "accepted")
     assert not protocol.stage_text_matches("stage", "rejected")
+
+
+def test_fourteen_b_first_chapter_plan_matches_training_format() -> None:
+    protocol = build_story_stage_protocol("14b")
+    plan = (
+        "## The Ledger Gap\n\n"
+        "### Chapters Plan\n"
+        "**Word Count:** 4000\n"
+        "**Embedding Space:** action: 2, dialog: 3, world_building: 4, exposition: 7, "
+        "romantic: 0, erotic: 0, pacing: 4\n"
+        "**Narrative Focuses:** Mara Voss\n"
+        "**Chapter Summary:**\n"
+        "- Mara finds the altered ledger.\n\n"
+        "### Scene Breakdown\n"
+        "#### Scene 1: The Altered Ledger\n"
+        "**Word Count:** 4000\n"
+        "**Embedding Space:** action: 2, dialog: 3, world_building: 4, exposition: 7, "
+        "romantic: 0, erotic: 0, pacing: 4\n"
+        "**Narrative Focus:** Mara Voss\n"
+        "**Narrative Perspective:** close third person\n"
+        "**Scene Summary:**\n"
+        "- Mara finds the altered ledger."
+    )
+
+    assert protocol.stage_text_matches("first_chapter_plan", plan)
+    assert not protocol.stage_text_matches(
+        "first_chapter_plan",
+        plan.replace("## The Ledger Gap", "### The Ledger Gap"),
+    )
+
+
+def test_fourteen_b_scene_breakdown_matches_training_heading() -> None:
+    protocol = build_story_stage_protocol("14b")
+    scene_breakdown = (
+        "## Access Revoked\n"
+        "#### Scene 1: Locked Out\n"
+        "**Word Count:** 1200\n"
+        "**Embedding Space:** action: 2, dialog: 3, world_building: 4, exposition: 7, "
+        "romantic: 0, erotic: 0, pacing: 4\n"
+        "**Narrative Focus:** Mara Voss\n"
+        "**Narrative Perspective:** close third person\n"
+        "**Scene Summary:**\n"
+        "- Mara discovers that her credentials have been revoked."
+    )
+
+    assert protocol.stage_text_matches("scene_breakdown", scene_breakdown)
+    assert not protocol.stage_text_matches(
+        "scene_breakdown",
+        scene_breakdown.replace("## Access Revoked", "### Access Revoked"),
+    )
 
 
 def test_splits_book_plan_at_trained_component_boundaries() -> None:
