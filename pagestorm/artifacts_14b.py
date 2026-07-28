@@ -186,7 +186,8 @@ BOOK_PLAN_REGEX_14B = (
     + r"$"
 )
 FIRST_CHAPTER_PLAN_REGEX_14B = (
-    r"^### [^\n]{1,120}\n"
+    r"^## [^\n]{1,120}\n\n"
+    r"### Chapters Plan\n"
     r"\*\*Word Count:\*\* [0-9]{2,5}\n"
     r"\*\*Embedding Space:\*\* "
     + EMBEDDING_SPACE_RE
@@ -199,7 +200,7 @@ FIRST_CHAPTER_PLAN_REGEX_14B = (
     + r"\n\n### Scene Breakdown\n"
     + r"(?:" + SCENE_BREAKDOWN_BLOCK_RE + r"\n?){1,12}$"
 )
-SCENE_BREAKDOWN_REGEX = r"^### [^\n]{1,120}\n(?:" + SCENE_BREAKDOWN_BLOCK_RE + r"\n?){1,12}$"
+SCENE_BREAKDOWN_REGEX = r"^## [^\n]{1,120}\n(?:" + SCENE_BREAKDOWN_BLOCK_RE + r"\n?){1,12}$"
 BOOK_CHARACTERS_LIST_REGEX = (
     r"^### Main Characters\n(?:"
     + CHARACTER_BLOCK_RE
